@@ -22,7 +22,7 @@ class uns_pictures: public wxDialog
 {
     public:
 
-        uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,wxString object_name,wxWindowID id=wxID_ANY,const wxPoint& pos=wxDefaultPosition,const wxSize& size=wxDefaultSize);
+        uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,wxString object_name,int dim_width=0,int dim_height=0,wxWindowID id=wxID_ANY,const wxPoint& pos=wxDefaultPosition,const wxSize& size=wxDefaultSize);
         virtual ~uns_pictures();
 
         //(*Declarations(uns_pictures)
@@ -69,6 +69,9 @@ class uns_pictures: public wxDialog
           Point start_rect; //Start point of rectangle
           Point end_rect;  //End point of rectange
         };
+
+        bool was_detail;
+        int glog_dim_width,glog_dim_height;
 
 
         Mat displayed_Image;

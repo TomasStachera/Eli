@@ -1972,7 +1972,7 @@ if(line==0) //
   {
 
 
-  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name);
+  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name,0,0);
   dlg.ShowModal();
   }
 #endif
