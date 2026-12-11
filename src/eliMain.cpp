@@ -485,7 +485,8 @@ MenuItem15->Enable(false);
 Setup parameters for command grid: Dimensions, Label name
 **********************************************************************/
 
-     Grid1->SetLabelSize(1,1);
+     Grid1->SetRowLabelSize(1);
+     Grid1->SetColLabelSize(1);
      Grid1->SetColLabelValue(0,_("Name"));
      Grid1->SetColLabelValue(1,_("Parameter"));
 
@@ -1155,7 +1156,7 @@ void eliFrame::OnClickChangeCommand(wxCommandEvent& event)
 {
         try
     {
-      if(Grid1->GetRows()>0) Grid1->SetGridCursor(0,0);
+      if(Grid1->GetNumberRows()>0) Grid1->SetGridCursor(0,0);
    wxArrayInt ix;
    int y=0;
    ix.Empty();
@@ -1332,8 +1333,8 @@ and update  Test program grid
 ****************************************************************/
 void eliFrame::OnClickCopyCommand(wxCommandEvent& event)
 {
-        if(Grid2->GetRows()==0) return; // no rows in test program grid
-       int y=Grid2->GetCursorRow()+1;
+        if(Grid2->GetNumberRows()==0) return; // no rows in test program grid
+       int y=Grid2->GetGridCursorRow()+1;
    long startt=1;
    long end=1;
    ClearAllBreaks();
@@ -2627,7 +2628,7 @@ void eliFrame::OnRunLoopClicked(wxCommandEvent& event)
       ToolBar1->EnableTool(idNew,false);
   ToolBar1->Realize();
 
-    int numb_lines_tot=Grid2->GetRows();
+    int numb_lines_tot=Grid2->GetNumberRows();
     if(numb_lines_tot==0)return;
 LoopDialog dlg(this,numb_lines_tot);
 dlg.ShowModal();

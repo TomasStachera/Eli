@@ -48,14 +48,14 @@ LoopDialog::LoopDialog(wxWindow* parent,int num_lines,wxWindowID id)
 	BoxSizer1 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Start line in next loops"));
 	StartLine = new wxComboBox(this, ID_COMBOBOX1, pom,wxDefaultPosition,wxDefaultSize,strings,wxCB_DROPDOWN);
-	StaticBoxSizer1->Add(StartLine, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer1, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(StartLine, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer1, 2, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Repeat loop time [ms]"));
 	Repeattime = new wxTextCtrl(this, ID_TEXTCTRL1, pom2, wxDefaultPosition, wxSize(163,27), 0, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer2->Add(Repeattime, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(Repeattime, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer1->Add(StaticBoxSizer2, 2, wxALL|wxEXPAND, 5);
 	OK_button = new wxButton(this, ID_BUTTON1, _("OK"), wxDefaultPosition, wxSize(85,31), 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer1->Add(OK_button, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer1->Add(OK_button, 1, wxALL|wxALIGN_CENTER, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);

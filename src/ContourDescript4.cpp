@@ -164,29 +164,29 @@ object::object(wxWindow* parent,ContourCalculation *cont_calc,float *syst_var,wx
 	BoxSizer1 = new wxBoxSizer(wxVERTICAL);
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	New_object = new wxButton(this, ID_BUTTON1, _("New object"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer2->Add(New_object, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(New_object, 1, wxALL|wxALIGN_CENTER, 5);
 	Edit_object = new wxButton(this, ID_BUTTON2, _("Edit object"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
 	Edit_object->Disable();
-	BoxSizer2->Add(Edit_object, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Edit_object, 1, wxALL|wxALIGN_CENTER, 5);
 	ExportObject=new wxButton(this, ID_BUTTON7, _("Export object"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON7"));
 	ExportObject->Disable();
-	BoxSizer2->Add(ExportObject, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(ExportObject, 1, wxALL|wxALIGN_CENTER, 5);
 	ImportObject=new wxButton(this, ID_BUTTON8, _("Import object"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON8"));
-	BoxSizer2->Add(ImportObject, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(ImportObject, 1, wxALL|wxALIGN_CENTER, 5);
 	//
 	Debug_object = new wxButton(this, ID_BUTTON6, _("Debug object"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
 	Debug_object->Disable();
-	BoxSizer2->Add(Debug_object, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Debug_object, 1, wxALL|wxALIGN_CENTER, 5);
 	//
 	Copy_objects = new wxButton(this, ID_BUTTON3, _("Copy objects"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON3"));
 	Copy_objects->Disable();
-	BoxSizer2->Add(Copy_objects, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Copy_objects, 1, wxALL|wxALIGN_CENTER, 5);
 	Delete_objects = new wxButton(this, ID_BUTTON4, _("Delete objects"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON4"));
 	Delete_objects->Disable();
-	BoxSizer2->Add(Delete_objects, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Delete_objects, 1, wxALL|wxALIGN_CENTER, 5);
 	Update_modul = new wxButton(this, ID_BUTTON5, _("Update module"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON5"));
-	BoxSizer2->Add(Update_modul, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Update_modul, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND, 5);
 	Grid1 = new wxGrid(this, ID_GRID1, wxDefaultPosition, wxSize(632,242), 0, _T("ID_GRID1"));
 	Grid1->CreateGrid(0,2);
 	Grid1->EnableEditing(true);
@@ -195,7 +195,7 @@ object::object(wxWindow* parent,ContourCalculation *cont_calc,float *syst_var,wx
 	Grid1->SetColLabelValue(1, _("Comments"));
 	Grid1->SetDefaultCellFont( Grid1->GetFont() );
 	Grid1->SetDefaultCellTextColour( Grid1->GetForegroundColour() );
-	BoxSizer1->Add(Grid1, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer1->Add(Grid1, 4, wxALL|wxEXPAND, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -212,7 +212,7 @@ object::object(wxWindow* parent,ContourCalculation *cont_calc,float *syst_var,wx
 
     Grid1->SetColSize(0,350);
     Grid1->SetColSize(1,510);
-    Grid1->SetLabelSize(0,60);
+    Grid1->SetRowLabelSize(60);
    	Grid1->SetSelectionMode(wxGrid::wxGridSelectRows);
    	cont_calcx=cont_calc;
 
@@ -255,8 +255,8 @@ Function displays Debug window
 */
 void object::OnDebug_objectClick(wxCommandEvent& event)
 {
-    if(Grid1->GetCursorRow()<0) return;
-    wxString namex=Grid1->GetCellValue(Grid1->GetCursorRow(),0);
+    if(Grid1->GetGridCursorRow()<0) return;
+    wxString namex=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0);
 
 ContourDebug dlg(this,cont_calcx,system_var,namex);
 dlg.ShowModal();
@@ -333,14 +333,14 @@ void object::OnNew_objectClick(wxCommandEvent& event)
         ExportObject->Enable(true);
  }
 
-Grid1->Scroll(0,Grid1->GetCursorRow());
+Grid1->Scroll(0,Grid1->GetGridCursorRow());
 
 }
 
 void object::OnExport_objectClick(wxCommandEvent& event)
 {
- if(Grid1->GetCursorRow()<0) return;
-    wxString namex=Grid1->GetCellValue(Grid1->GetCursorRow(),0);//Name of object
+ if(Grid1->GetGridCursorRow()<0) return;
+    wxString namex=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0);//Name of object
 
    wxString caption=wxT("Export object");
     wxString wildcard=wxT("DAT files (*.dat)|*.dat");
@@ -402,7 +402,7 @@ void object::OnImport_objectClick(wxCommandEvent& event)
           Grid1->SetCellValue(pos,0,obj_name);
           Grid1->SetCellValue(pos,1,obj_des);
 
-       Grid1->Scroll(0,Grid1->GetCursorRow());
+       Grid1->Scroll(0,Grid1->GetGridCursorRow());
        Edit_object->Enable(true);
         Debug_object->Enable(true);
         Delete_objects->Enable(true);
@@ -552,7 +552,7 @@ Function is called when user click on button Edit Object
 */
 void object::OnEdit_objectClick(wxCommandEvent& event)
 {
-    wxString Object_name=Grid1->GetCellValue(Grid1->GetCursorRow(),0);
+    wxString Object_name=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0);
     if((Object_name.Length()==0)||(Object_name.Length()>30))wxMessageBox(_("Object name must have at least 1 character and maximal 30 characters"),_("Object name error"),wxICON_ERROR);
     else
     {
@@ -575,13 +575,13 @@ void object::OnEdit_objectClick(wxCommandEvent& event)
        Grid1->SetGridCursor(pm[0],0);
    }
 
-        wxString name_obj=Grid1->GetCellValue(Grid1->GetCursorRow(),0);
+        wxString name_obj=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0);
 
-        ObjectDes obj(this,name_obj,Grid1->GetCellValue(Grid1->GetCursorRow(),1),cont_calcx,object_prog,descript);
+        ObjectDes obj(this,name_obj,Grid1->GetCellValue(Grid1->GetGridCursorRow(),1),cont_calcx,object_prog,descript);
     if(obj.ShowModal()==wxID_OK)AddTestProgramToStruct(name_obj,cont_calcx,object_prog,obj.GetDescriptionArray());
         delete object_prog;
 
-        Grid1->Scroll(0,Grid1->GetCursorRow());
+        Grid1->Scroll(0,Grid1->GetGridCursorRow());
     }
 }
 
@@ -598,12 +598,12 @@ void object::OnCopy_objectClick(wxCommandEvent& event)
    }
 
 
-     wxString old_name=Grid1->GetCellValue(Grid1->GetCursorRow(),0);
+     wxString old_name=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0);
      wxString mes=_("Copy object: ");
      mes+=old_name;
      mes+=_(" ?");
 
-     wxString old_desc=Grid1->GetCellValue(Grid1->GetCursorRow(),1);
+     wxString old_desc=Grid1->GetCellValue(Grid1->GetGridCursorRow(),1);
     wxTextEntryDialog dialog(this,_("Please insert new object name minimal 1 character and  maximal 30 characters"),mes,_(""),wxOK|wxCANCEL);
 
     bool end=false;
@@ -656,7 +656,7 @@ void object::OnCopy_objectClick(wxCommandEvent& event)
      }
  }
 
- Grid1->Scroll(0,Grid1->GetCursorRow());
+ Grid1->Scroll(0,Grid1->GetGridCursorRow());
 }
 
 /*
@@ -672,7 +672,7 @@ void object::OnDelete_objectClick(wxCommandEvent& event)
    }
 
 
-  wxString obj=Grid1->GetCellValue(Grid1->GetCursorRow(),0);
+  wxString obj=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0);
   wxString mes=_("Delete object: ");
   mes+=obj;
   mes+=_(" ?");
@@ -680,7 +680,7 @@ void object::OnDelete_objectClick(wxCommandEvent& event)
   {
       if(cont_calcx->DeleteObject(obj)==0)
       {
-          Grid1->DeleteRows(Grid1->GetCursorRow(),1);
+          Grid1->DeleteRows(Grid1->GetGridCursorRow(),1);
       }
       else wxMessageBox(_("Error delete object from OBJECTCAL structure"),_("Delete object error"),wxICON_ERROR,this);
   }
@@ -751,25 +751,25 @@ ObjectDes::ObjectDes(wxWindow* parent,wxString Object_name,wxString comments,Con
 	BoxSizer4 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Object name"));
 	ObjectName = new wxTextCtrl(this, ID_TEXTCTRL1, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer1->Add(ObjectName, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(ObjectName, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Object description"));
 	ObjectDescript = new wxTextCtrl(this, ID_TEXTCTRL2, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL2"));
-	StaticBoxSizer2->Add(ObjectDescript, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer2, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer4, 2, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(ObjectDescript, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer2, 2, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer4, 2, wxALL|wxEXPAND, 5);
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	InsertLine = new wxButton(this, ID_BUTTON1, _("Insert line"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer2->Add(InsertLine, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(InsertLine, 1, wxALL|wxALIGN_CENTER, 5);
 	EditLine = new wxButton(this, ID_BUTTON2, _("Edit line"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
-	BoxSizer2->Add(EditLine, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(EditLine, 1, wxALL|wxALIGN_CENTER, 5);
 	CopyLines = new wxButton(this, ID_BUTTON3, _("Copy lines"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON3"));
-	BoxSizer2->Add(CopyLines, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(CopyLines, 1, wxALL|wxALIGN_CENTER, 5);
 	DeleteLine = new wxButton(this, ID_BUTTON4, _("Delete line"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON4"));
-	BoxSizer2->Add(DeleteLine, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(DeleteLine, 1, wxALL|wxALIGN_CENTER, 5);
 	UpdateModule = new wxButton(this, ID_BUTTON5, _("Update-Exit"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON5"));
-	BoxSizer2->Add(UpdateModule, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(UpdateModule, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
 	Grid1 = new wxGrid(this, ID_GRID1, wxDefaultPosition, wxDefaultSize, 0, _T("ID_GRID1"));
 	Grid1->CreateGrid(0,2);
@@ -780,8 +780,8 @@ ObjectDes::ObjectDes(wxWindow* parent,wxString Object_name,wxString comments,Con
 	Grid1->SetColLabelValue(1, _("Description"));
 	Grid1->SetDefaultCellFont( Grid1->GetFont() );
 	Grid1->SetDefaultCellTextColour( Grid1->GetForegroundColour() );
-	BoxSizer3->Add(Grid1, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer3, 7, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Grid1, 1, wxALL|wxEXPAND, 5);
+	BoxSizer1->Add(BoxSizer3, 7, wxALL|wxEXPAND, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -796,7 +796,7 @@ ObjectDes::ObjectDes(wxWindow* parent,wxString Object_name,wxString comments,Con
 	ObjectDescript->WriteText(comments);
 	   Grid1->SetColSize(0,150);
     Grid1->SetColSize(1,320);
-    Grid1->SetLabelSize(0,60);
+    Grid1->SetRowLabelSize(60);
    	Grid1->SetSelectionMode(wxGrid::wxGridSelectRows);
    		cont_calcx=cont_calc;
    		obj_tpgx=obj_tpg;
@@ -988,7 +988,7 @@ void ObjectDes::OnInsertLineClick(wxCommandEvent& event)
    }
 
 
-    int pos=Grid1->GetCursorRow();
+    int pos=Grid1->GetGridCursorRow();
     Grid1->InsertRows(pos+1,1);
     Grid1->SetGridCursor(pos+1,0);
     Grid1->SelectRow(pos+1);
@@ -1031,7 +1031,7 @@ void ObjectDes::OnInsertLineClick(wxCommandEvent& event)
     }
     }
 
-    Grid1->Scroll(0,Grid1->GetCursorRow());
+    Grid1->Scroll(0,Grid1->GetGridCursorRow());
 }
 
 /*
@@ -1050,8 +1050,8 @@ void ObjectDes::OnEditLineClick(wxCommandEvent& event)
    }
 
 
-wxString command=Grid1->GetCellValue(Grid1->GetCursorRow(),0); //Get command name
-wxString pxx=obj_tpgx->GetParam(Grid1->GetCursorRow()+1);
+wxString command=Grid1->GetCellValue(Grid1->GetGridCursorRow(),0); //Get command name
+wxString pxx=obj_tpgx->GetParam(Grid1->GetGridCursorRow()+1);
 if(pxx==_("ERROR"))
 {
     wxMessageBox(_("Can not find selected command in tpg structure"),_("Error"),wxICON_ERROR,this);
@@ -1066,7 +1066,7 @@ if(command==_("MATH"))
   comd+=math.GetCommandParameter();
   if(comd==_("Error"))return;
 
-  if(obj_tpgx->SetProgram(Grid1->GetCursorRow()+1,comd,1)!=0) wxMessageBox(_("Can not update tpg structure"),_("Error"),wxICON_ERROR);
+  if(obj_tpgx->SetProgram(Grid1->GetGridCursorRow()+1,comd,1)!=0) wxMessageBox(_("Can not update tpg structure"),_("Error"),wxICON_ERROR);
 
 
 
@@ -1077,7 +1077,7 @@ else if(command==_("CONDITION"))
     cond.ShowModal();
     comd=cond.GetCommandParameter();
    if(comd==_("Error"))return;
-    if(obj_tpgx->SetProgram(Grid1->GetCursorRow()+1,comd,1)!=0) wxMessageBox(_("Can not update tpg structure"),_("Error"),wxICON_ERROR);
+    if(obj_tpgx->SetProgram(Grid1->GetGridCursorRow()+1,comd,1)!=0) wxMessageBox(_("Can not update tpg structure"),_("Error"),wxICON_ERROR);
 
 
 }
@@ -1089,7 +1089,7 @@ Function copy lines in the test program class
 */
 void ObjectDes::OnCopyLinesClick(wxCommandEvent& event)
 {
-     if(Grid1->GetRows()==0) return; // no rows in test program grid
+     if(Grid1->GetNumberRows()==0) return; // no rows in test program grid
 
         wxArrayInt pm;
    pm=Grid1->GetSelectedRows();
@@ -1099,7 +1099,7 @@ void ObjectDes::OnCopyLinesClick(wxCommandEvent& event)
    }
 
 
-       int y=Grid1->GetCursorRow()+1;
+       int y=Grid1->GetGridCursorRow()+1;
    long startt=1;
    long end=1;
 
@@ -1122,7 +1122,7 @@ void ObjectDes::OnCopyLinesClick(wxCommandEvent& event)
    }
    else wxMessageBox(_("Error Copy program"),_("ERROR"),wxICON_ERROR,this);
 
-   Grid1->Scroll(0,Grid1->GetCursorRow());
+   Grid1->Scroll(0,Grid1->GetGridCursorRow());
 
 }
 
@@ -1139,7 +1139,7 @@ void ObjectDes::OnDeleteLineClick(wxCommandEvent& event)
        Grid1->SetGridCursor(pm[0],0);
    }
 
-  int pos=Grid1->GetCursorRow();
+  int pos=Grid1->GetGridCursorRow();
   if(pos<0) return;
 
   wxString mes=_("Do you want to delete line ");
@@ -1204,14 +1204,14 @@ MathSubModule::MathSubModule(wxWindow* parent,ContourCalculation *cont_calc,wxSt
 	Choice1->Append(_("System variable"));
 	Choice1->Append(_("Temporary variable"));
 	Choice1->Append(_("Number"));
-	StaticBoxSizer2->Add(Choice1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(Choice1, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer3 = new wxStaticBoxSizer(wxVERTICAL, this, _("Parameter 1 option"));
        	Param1_option_choice = new wxChoice(this, ID_CHOICE2, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE2"));
-	StaticBoxSizer3->Add(Param1_option_choice, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer3->Add(Param1_option_choice, 1, wxALL|wxEXPAND, 5);
 	Param1_Option_text = new wxTextCtrl(this, ID_TEXTCTRL2, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL2"));
-	StaticBoxSizer3->Add(Param1_Option_text, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer2->Add(StaticBoxSizer3, 2, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer2, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer3->Add(Param1_Option_text, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer2->Add(StaticBoxSizer3, 2, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(StaticBoxSizer2, 4, wxALL|wxEXPAND, 5);
 	StaticBoxSizer4 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Math operand"));
 	Math_operand = new wxChoice(this, ID_CHOICE3, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE3"));
 	Math_operand->SetSelection( Math_operand->Append(_("( + )")) );
@@ -1223,39 +1223,39 @@ MathSubModule::MathSubModule(wxWindow* parent,ContourCalculation *cont_calc,wxSt
 	Math_operand->Append(_("Sin"));
 	Math_operand->Append(_("Cos"));
 	Math_operand->Append(_("Tan"));
-	StaticBoxSizer4->Add(Math_operand, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer4, 2, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer4->Add(Math_operand, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer2->Add(StaticBoxSizer4, 2, wxALL|wxEXPAND, 5);
 	StaticBoxSizer5 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Parameter 2"));
 	Choice2 = new wxChoice(this, ID_CHOICE4, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE4"));
 	Choice2->SetSelection( Choice2->Append(_("Contour parameter")) );
 	Choice2->Append(_("System variable"));
 	Choice2->Append(_("Temporary variable"));
 	Choice2->Append(_("Number"));
-	StaticBoxSizer5->Add(Choice2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer5->Add(Choice2, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer6 = new wxStaticBoxSizer(wxVERTICAL, this, _("Parameter 1 option"));
 	Param2_option_choice = new wxChoice(this, ID_CHOICE5, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE5"));
-	StaticBoxSizer6->Add(Param2_option_choice, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer6->Add(Param2_option_choice, 1, wxALL|wxEXPAND, 5);
 	Param2_Option_text = new wxTextCtrl(this, ID_TEXTCTRL3, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL3"));
-	StaticBoxSizer6->Add(Param2_Option_text, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer5->Add(StaticBoxSizer6, 2, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer5, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 2);
+	StaticBoxSizer6->Add(Param2_Option_text, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer5->Add(StaticBoxSizer6, 2, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(StaticBoxSizer5, 4, wxALL|wxEXPAND, 2);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Result"));
 	Result = new wxChoice(this, ID_CHOICE6, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE6"));
 	Result->SetSelection( Result->Append(_("Temporary variable")) );
 	Result->Append(_("System variable"));
-	StaticBoxSizer1->Add(Result, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(Result, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer7 = new wxStaticBoxSizer(wxVERTICAL, this, _("Result option"));
 	Result_option_choice = new wxChoice(this, ID_CHOICE7, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE7"));
 	Result_option_choice->Disable();
-	StaticBoxSizer7->Add(Result_option_choice, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer7->Add(Result_option_choice, 1, wxALL|wxEXPAND, 5);
 	Result_option_text = new wxTextCtrl(this, ID_TEXTCTRL1, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer7->Add(Result_option_text, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer1->Add(StaticBoxSizer7, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer1, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer7->Add(Result_option_text, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer1->Add(StaticBoxSizer7, 1, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(StaticBoxSizer1, 4, wxALL|wxEXPAND, 5);
     CloseObj= new wxButton(this, ID_BUTTON7, _("OK"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON7"));
-    BoxSizer2->Add(CloseObj, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer3->Add(BoxSizer2, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer3, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+    BoxSizer2->Add(CloseObj, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer3->Add(BoxSizer2, 1, wxALL|wxEXPAND, 5);
+	BoxSizer1->Add(BoxSizer3, 4, wxALL|wxEXPAND, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -1661,14 +1661,14 @@ ConditionSubModule::ConditionSubModule(wxWindow* parent,ContourCalculation *cont
 	Param1->Append(_("System variable"));
 	Param1->Append(_("Temporary variable"));
 	Param1->Append(_("Number"));
-	StaticBoxSizer1->Add(Param1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(Param1, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxVERTICAL, this, _("Parameter 1 option"));
 	Param1_option_choice = new wxChoice(this, ID_CHOICE2, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE2"));
-	StaticBoxSizer2->Add(Param1_option_choice, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(Param1_option_choice, 1, wxALL|wxEXPAND, 5);
 	Param1_op_text = new wxTextCtrl(this, ID_TEXTCTRL1, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer2->Add(Param1_op_text, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer1->Add(StaticBoxSizer2, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer1, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(Param1_op_text, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer1->Add(StaticBoxSizer2, 2, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer1, 4, wxALL|wxEXPAND, 5);
 	StaticBoxSizer3 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Comparison option"));
 	Compar_option = new wxChoice(this, ID_CHOICE3, wxDefaultPosition, wxSize(195,29), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE3"));
 	Compar_option->SetSelection( Compar_option->Append(_("Parameter 1 = Parameter 2")) );
@@ -1677,24 +1677,24 @@ ConditionSubModule::ConditionSubModule(wxWindow* parent,ContourCalculation *cont
 	Compar_option->Append(_("Parameter 1 >= Parameter 2"));
 	Compar_option->Append(_("Parameter 1 <= Parameter 2"));
 	Compar_option->Append(_("Parameter 1 != Parameter 2"));
-	StaticBoxSizer3->Add(Compar_option, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer3, 2, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer3->Add(Compar_option, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer3, 2, wxALL|wxEXPAND, 5);
 	StaticBoxSizer4 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Parameter 2"));
 	Parameter2 = new wxChoice(this, ID_CHOICE4, wxDefaultPosition, wxSize(143,29), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE4"));
 	Parameter2->SetSelection( Parameter2->Append(_("Contour parameter")) );
 	Parameter2->Append(_("System variable"));
 	Parameter2->Append(_("Temporary variable"));
 	Parameter2->Append(_("Number"));
-	StaticBoxSizer4->Add(Parameter2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer4->Add(Parameter2, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer5 = new wxStaticBoxSizer(wxVERTICAL, this, _("Parameter 2 option"));
 	Param2_option_choice = new wxChoice(this, ID_CHOICE5, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE5"));
-	StaticBoxSizer5->Add(Param2_option_choice, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer5->Add(Param2_option_choice, 1, wxALL|wxEXPAND, 5);
 	Param2_option_text = new wxTextCtrl(this, ID_TEXTCTRL2, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL2"));
-	StaticBoxSizer5->Add(Param2_option_text, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer4->Add(StaticBoxSizer5, 2 , wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer4, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer5->Add(Param2_option_text, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer4->Add(StaticBoxSizer5, 2 , wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer4, 4, wxALL|wxEXPAND, 5);
 	CloseObj = new wxButton(this, ID_BUTTON7, _("OK"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON7"));
-	BoxSizer1->Add(CloseObj, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer1->Add(CloseObj, 1, wxALL|wxALIGN_CENTER, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -2032,42 +2032,42 @@ ContourDebug::ContourDebug(wxWindow* parent,ContourCalculation *cont_calc,float 
 	Contour = new wxChoice(this, ID_CHOICE1, wxDefaultPosition, wxSize(101,29), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE1"));
 	Contour->SetToolTip(_("Select contour"));
 	Contour->SetHelpText(_("Select contour"));
-	BoxSizer3->Add(Contour, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Contour, 1, wxALL|wxEXPAND, 5);
 	Start = new wxButton(this, ID_BUTTON1, _("Start/Stop"), wxDefaultPosition, wxSize(86,27), 0, wxDefaultValidator, _T("ID_BUTTON1"));
 	Start->SetToolTip(_("Start or stop program debug"));
 	Start->SetHelpText(_("Start or stop program debug"));
-	BoxSizer3->Add(Start, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Start, 1, wxALL|wxEXPAND, 5);
 	Break = new wxButton(this, ID_BUTTON2, _("Break"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
 	Break->SetToolTip(_("Set or reset break on selected line"));
 	Break->SetHelpText(_("Set or reset break on selected line"));
-	BoxSizer3->Add(Break, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Break, 1, wxALL|wxEXPAND, 5);
 	Continue = new wxButton(this, ID_BUTTON3, _("Continue"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON3"));
 	Continue->Disable();
 	Continue->SetToolTip(_("Continue on program after break stop"));
 	Continue->SetHelpText(_("Continue on program after break stop"));
-	BoxSizer3->Add(Continue, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Continue, 1, wxALL|wxEXPAND, 5);
 	Step = new wxButton(this, ID_BUTTON4, _("Step"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON4"));
 	Step->Disable();
 	Step->SetToolTip(_("Run one test program line where cursor is."));
 	Step->SetHelpText(_("Run one test program line where cursor is."));
-	BoxSizer3->Add(Step, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Step, 1, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer4 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer5 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Total result"));
 	TotalResult = new wxStaticText(this, ID_STATICTEXT1, _("False"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT1"));
 	TotalResult->SetForegroundColour(wxColour(238,19,11));
 	wxFont TotalResultFont(12,wxSWISS,wxFONTSTYLE_NORMAL,wxBOLD,false,_T("Sans"),wxFONTENCODING_DEFAULT);
 	TotalResult->SetFont(TotalResultFont);
-	StaticBoxSizer5->Add(TotalResult, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer5, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer5->Add(TotalResult, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer5, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer6 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Bracket result"));
 	StaticText1 = new wxStaticText(this, ID_STATICTEXT2, _("Not used"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT2"));
 	StaticText1->SetForegroundColour(wxColour(234,9,9));
 	wxFont StaticText1Font(12,wxSWISS,wxFONTSTYLE_NORMAL,wxBOLD,false,_T("Sans"),wxFONTENCODING_DEFAULT);
 	StaticText1->SetFont(StaticText1Font);
-	StaticBoxSizer6->Add(StaticText1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer6, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(BoxSizer4, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer6->Add(StaticText1, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer6, 1, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(BoxSizer4, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer3 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Variable watch"));
 	BoxSizer5 = new wxBoxSizer(wxVERTICAL);
 	BoxSizer6 = new wxBoxSizer(wxHORIZONTAL);
@@ -2080,28 +2080,28 @@ ContourDebug::ContourDebug(wxWindow* parent,ContourCalculation *cont_calc,float 
 	RadioBox1 = new wxRadioBox(this, ID_RADIOBOX1, _("Option"), wxDefaultPosition, wxDefaultSize, 3, __wxRadioBoxChoices_1, 1, wxRA_HORIZONTAL, wxDefaultValidator, _T("ID_RADIOBOX1"));
 	RadioBox1->SetToolTip(_("Select which type of variable you want to watch"));
 	RadioBox1->SetHelpText(_("Select which type of variable you want to watch"));
-	BoxSizer6->Add(RadioBox1, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer6->Add(RadioBox1, 2, wxALL|wxALIGN_CENTER, 5);
 	ListBox1 = new wxListBox(this, ID_LISTBOX1, wxDefaultPosition, wxDefaultSize, 0, 0, wxVSCROLL|wxHSCROLL, wxDefaultValidator, _T("ID_LISTBOX1"));
 	wxFont ListBox1Font(8,wxSWISS,wxFONTSTYLE_NORMAL,wxNORMAL,false,_T("Sans"),wxFONTENCODING_DEFAULT);
 	ListBox1->SetFont(ListBox1Font);
 	ListBox1->SetToolTip(_("Choose variable (Left double click)\nActual value of selected variable will be displayed in Value box."));
 	ListBox1->SetHelpText(_("Choose variable (Left double click)\nActual value of selected variable will be displayed in Value box."));
-	BoxSizer6->Add(ListBox1, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 0);
-	BoxSizer5->Add(BoxSizer6, 4, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer6->Add(ListBox1, 3, wxALL|wxEXPAND, 0);
+	BoxSizer5->Add(BoxSizer6, 4, wxALL|wxEXPAND, 5);
 	StaticBoxSizer4 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Value"));
 	VariableVal = new wxTextCtrl(this, ID_TEXTCTRL2, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL2"));
-	StaticBoxSizer4->Add(VariableVal, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer5->Add(StaticBoxSizer4, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer3->Add(BoxSizer5, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 0);
-	BoxSizer2->Add(StaticBoxSizer3, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer2, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer4->Add(VariableVal, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer5->Add(StaticBoxSizer4, 3, wxALL|wxEXPAND, 5);
+	StaticBoxSizer3->Add(BoxSizer5, 1, wxALL|wxEXPAND, 0);
+	BoxSizer2->Add(StaticBoxSizer3, 3, wxALL|wxEXPAND, 5);
+	BoxSizer1->Add(BoxSizer2, 3, wxALL|wxEXPAND, 5);
 	StaticBoxSizer7 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Status"));
 	StaticText2 = new wxStaticText(this, ID_STATICTEXT3, _("Not started"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT3"));
 	StaticText2->SetForegroundColour(wxColour(4,0,255));
 	wxFont StaticText2Font(12,wxSWISS,wxFONTSTYLE_NORMAL,wxBOLD,false,_T("Sans"),wxFONTENCODING_DEFAULT);
 	StaticText2->SetFont(StaticText2Font);
-	StaticBoxSizer7->Add(StaticText2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer7, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer7->Add(StaticText2, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer7, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Test program"));
 	Grid1 = new wxGrid(this, ID_GRID1, wxDefaultPosition, wxSize(290,32), 0, _T("ID_GRID1"));
 	Grid1->CreateGrid(0,2);
@@ -2112,12 +2112,12 @@ ContourDebug::ContourDebug(wxWindow* parent,ContourCalculation *cont_calc,float 
 	Grid1->SetColLabelValue(1, _("Description"));
 	Grid1->SetDefaultCellFont( Grid1->GetFont() );
 	Grid1->SetDefaultCellTextColour( Grid1->GetForegroundColour() );
-	StaticBoxSizer2->Add(Grid1, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer2, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(Grid1, 1, wxALL|wxEXPAND, 5);
+	BoxSizer1->Add(StaticBoxSizer2, 3, wxALL|wxEXPAND, 5);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Command"));
 	CommandWindow = new wxTextCtrl(this, ID_TEXTCTRL1, wxEmptyString, wxDefaultPosition, wxSize(586,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer1->Add(CommandWindow, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(CommandWindow, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -2343,7 +2343,7 @@ void ContourDebug::OnListBox1DClick(wxCommandEvent& event)
     int cont_pos=Contour->GetSelection();
     double val=0;
     float t_val=0;
-    int line_numb=Grid1->GetCursorRow()+1;
+    int line_numb=Grid1->GetGridCursorRow()+1;
     wxString namex; //Variable name +value
 
     namex=selection;
@@ -2547,48 +2547,48 @@ ObjectList::ObjectList(wxWindow* parent,int obj_numb,OBJECTFOUND *ob,wxWindowID 
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("List of objects"));
 	ListBox1 = new wxListBox(this, ID_LISTBOX1, wxDefaultPosition, wxSize(161,173), 0, 0, 0, wxDefaultValidator, _T("ID_LISTBOX1"));
-	StaticBoxSizer1->Add(ListBox1, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(ListBox1, 1, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND, 5);
 	BoxSizer4 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Bounding rect"));
 	BoxSizer5 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer3 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("X"));
 	Bound_x = new wxStaticText(this, ID_STATICTEXT1, _("00000"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT1"));
-	StaticBoxSizer3->Add(Bound_x, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer5->Add(StaticBoxSizer3, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer3->Add(Bound_x, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer5->Add(StaticBoxSizer3, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer4 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Y"));
 	Bound_y = new wxStaticText(this, ID_STATICTEXT2, _("00000"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT2"));
-	StaticBoxSizer4->Add(Bound_y, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer5->Add(StaticBoxSizer4, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer2->Add(BoxSizer5, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer4->Add(Bound_y, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer5->Add(StaticBoxSizer4, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer2->Add(BoxSizer5, 1, wxALL|wxEXPAND, 5);
 	BoxSizer6 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer5 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Height"));
 	Bound_h = new wxStaticText(this, ID_STATICTEXT3, _("00000"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT3"));
-	StaticBoxSizer5->Add(Bound_h, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer6->Add(StaticBoxSizer5, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer5->Add(Bound_h, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer6->Add(StaticBoxSizer5, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer6 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Width"));
 	Bound_w = new wxStaticText(this, ID_STATICTEXT4, _("00000"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT4"));
-	StaticBoxSizer6->Add(Bound_w, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer6->Add(StaticBoxSizer6, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer2->Add(BoxSizer6, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer2, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer6->Add(Bound_w, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer6->Add(StaticBoxSizer6, 1, wxALL|wxEXPAND, 5);
+	StaticBoxSizer2->Add(BoxSizer6, 1, wxALL|wxEXPAND, 5);
+	BoxSizer4->Add(StaticBoxSizer2, 3, wxALL|wxEXPAND, 5);
 	StaticBoxSizer7 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Perimeter"));
 	Perim = new wxStaticText(this, ID_STATICTEXT5, _("0000.00"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT5"));
-	StaticBoxSizer7->Add(Perim, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer7, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer7->Add(Perim, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer7, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer8 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Contour area"));
 	Cont_a = new wxStaticText(this, ID_STATICTEXT6, _("0000.00"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT6"));
-	StaticBoxSizer8->Add(Cont_a, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer8, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(BoxSizer4, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer2, 5, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer8->Add(Cont_a, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer8, 1, wxALL|wxEXPAND, 5);
+	BoxSizer2->Add(BoxSizer4, 1, wxALL|wxEXPAND, 5);
+	BoxSizer1->Add(BoxSizer2, 5, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
 	Show_object = new wxButton(this, ID_BUTTON1, _("Show object"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON1"));
 	Show_object->Disable();
-	BoxSizer3->Add(Show_object, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Show_object, 1, wxALL|wxALIGN_CENTER, 5);
 	Exit = new wxButton(this, ID_BUTTON2, _("Exit"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
-	BoxSizer3->Add(Exit, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(Exit, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -2743,51 +2743,51 @@ ObjectSetup::ObjectSetup(wxWindow* parent,wxWindowID id,const wxPoint& pos,const
 	StaticBoxSizer3 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Color"));
 	StaticBoxSizer4 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("R"));
 	Obj_line_col_R = new wxTextCtrl(this, ID_TEXTCTRL2, _("255"), wxDefaultPosition, wxSize(33,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL2"));
-	StaticBoxSizer4->Add(Obj_line_col_R, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer3->Add(StaticBoxSizer4, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer4->Add(Obj_line_col_R, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer3->Add(StaticBoxSizer4, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer5 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("G"));
 	Obj_line_col_G = new wxTextCtrl(this, ID_TEXTCTRL3, _("255"), wxDefaultPosition, wxSize(37,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL3"));
-	StaticBoxSizer5->Add(Obj_line_col_G, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer3->Add(StaticBoxSizer5, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer5->Add(Obj_line_col_G, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer3->Add(StaticBoxSizer5, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer7 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("B"));
 	Obj_line_col_B = new wxTextCtrl(this, ID_TEXTCTRL4, _("255"), wxDefaultPosition, wxSize(35,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL4"));
-	StaticBoxSizer7->Add(Obj_line_col_B, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer3->Add(StaticBoxSizer7, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer7->Add(Obj_line_col_B, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer3->Add(StaticBoxSizer7, 1, wxALL|wxALIGN_CENTER, 5);
 	Obj_col_change = new wxButton(this, ID_BUTTON1, _("Change"), wxDefaultPosition, wxSize(55,29), 0, wxDefaultValidator, _T("ID_BUTTON1"));
 	wxFont Obj_col_changeFont(8,wxSWISS,wxFONTSTYLE_NORMAL,wxNORMAL,false,_T("Sans"),wxFONTENCODING_DEFAULT);
 	Obj_col_change->SetFont(Obj_col_changeFont);
-	StaticBoxSizer3->Add(Obj_col_change, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer1->Add(StaticBoxSizer3, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer3->Add(Obj_col_change, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer1->Add(StaticBoxSizer3, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer6 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Line thickness"));
 	Obj_line_thickness = new wxTextCtrl(this, ID_TEXTCTRL1, _("1"), wxDefaultPosition, wxSize(100,27), 0, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer6->Add(Obj_line_thickness, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer1->Add(StaticBoxSizer6, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer6->Add(Obj_line_thickness, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer1->Add(StaticBoxSizer6, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	Update = new wxButton(this, ID_BUTTON2, _("Update"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
-	BoxSizer2->Add(Update, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Update, 1, wxALL|wxALIGN_CENTER, 5);
 	Exit = new wxButton(this, ID_BUTTON3, _("Exit"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON3"));
-	BoxSizer2->Add(Exit, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(Exit, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND, 5);
+	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxVERTICAL, this, _("Object name"));
 	StaticBoxSizer8 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Color"));
 	StaticBoxSizer9 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("R"));
 	Obj_name_col_R = new wxTextCtrl(this, ID_TEXTCTRL5, _("255"), wxDefaultPosition, wxSize(36,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL5"));
-	StaticBoxSizer9->Add(Obj_name_col_R, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer8->Add(StaticBoxSizer9, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer9->Add(Obj_name_col_R, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer8->Add(StaticBoxSizer9, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer10 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("G"));
 	Obj_name_col_G = new wxTextCtrl(this, ID_TEXTCTRL6, _("255"), wxDefaultPosition, wxSize(35,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL6"));
-	StaticBoxSizer10->Add(Obj_name_col_G, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer8->Add(StaticBoxSizer10, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer10->Add(Obj_name_col_G, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer8->Add(StaticBoxSizer10, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer11 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("B"));
 	Obj_name_col_B = new wxTextCtrl(this, ID_TEXTCTRL7, _("255"), wxDefaultPosition, wxSize(39,27), wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL7"));
-	StaticBoxSizer11->Add(Obj_name_col_B, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer8->Add(StaticBoxSizer11, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer11->Add(Obj_name_col_B, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer8->Add(StaticBoxSizer11, 1, wxALL|wxALIGN_CENTER, 5);
 	Obj_name_change = new wxButton(this, ID_BUTTON4, _("Change"), wxDefaultPosition, wxSize(59,29), 0, wxDefaultValidator, _T("ID_BUTTON4"));
 	wxFont Obj_name_changeFont(8,wxSWISS,wxFONTSTYLE_NORMAL,wxNORMAL,false,_T("Sans"),wxFONTENCODING_DEFAULT);
 	Obj_name_change->SetFont(Obj_name_changeFont);
-	StaticBoxSizer8->Add(Obj_name_change, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer2->Add(StaticBoxSizer8, 2, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer8->Add(Obj_name_change, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer2->Add(StaticBoxSizer8, 2, wxALL|wxEXPAND, 5);
 	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer12 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Font Hershey"));
 	Font_sel = new wxChoice(this, ID_CHOICE1, wxDefaultPosition, wxSize(103,29), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE1"));
@@ -2799,8 +2799,8 @@ ObjectSetup::ObjectSetup(wxWindow* parent,wxWindowID id,const wxPoint& pos,const
 	Font_sel->Append(_("COMPLEX_SMALL"));
 	Font_sel->Append(_("SCRIPT_SIMPLEX "));
 	Font_sel->Append(_("SCRIPT_COMPLEX "));
-	StaticBoxSizer12->Add(Font_sel, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer3->Add(StaticBoxSizer12, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer12->Add(Font_sel, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer3->Add(StaticBoxSizer12, 2, wxALL|wxALIGN_CENTER, 5);
 	wxString __wxRadioBoxChoices_1[2] =
 	{
 		_("1"),
@@ -2808,29 +2808,29 @@ ObjectSetup::ObjectSetup(wxWindow* parent,wxWindowID id,const wxPoint& pos,const
 	};
 	H_scale = new wxRadioBox(this, ID_RADIOBOX1, _("H scale"), wxDefaultPosition, wxSize(67,70), 2, __wxRadioBoxChoices_1, 1, wxRA_HORIZONTAL, wxDefaultValidator, _T("ID_RADIOBOX1"));
 	H_scale->SetSelection(0);
-	BoxSizer3->Add(H_scale, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(H_scale, 1, wxALL|wxALIGN_CENTER, 5);
 	wxString __wxRadioBoxChoices_2[2] =
 	{
 		_("1"),
 		_("0.5")
 	};
 	V_scale = new wxRadioBox(this, ID_RADIOBOX2, _("V scale"), wxDefaultPosition, wxDefaultSize, 2, __wxRadioBoxChoices_2, 1, wxRA_HORIZONTAL, wxDefaultValidator, _T("ID_RADIOBOX2"));
-	BoxSizer3->Add(V_scale, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer2->Add(BoxSizer3, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(V_scale, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer2->Add(BoxSizer3, 2, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer4 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer13 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Line thickness"));
 	Obj_name_line_thickness = new wxTextCtrl(this, ID_TEXTCTRL8, _("1"), wxDefaultPosition, wxSize(87,27), 0, wxDefaultValidator, _T("ID_TEXTCTRL8"));
-	StaticBoxSizer13->Add(Obj_name_line_thickness, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer13, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer13->Add(Obj_name_line_thickness, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer13, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer14 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Line type"));
 	Linetype = new wxChoice(this, ID_CHOICE2, wxDefaultPosition, wxSize(125,29), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE2"));
 	Linetype->SetSelection( Linetype->Append(_("8-connected")) );
 	Linetype->Append(_("4-connected"));
 	Linetype->Append(_("Antialias"));
-	StaticBoxSizer14->Add(Linetype, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer4->Add(StaticBoxSizer14, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	StaticBoxSizer2->Add(BoxSizer4, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer14->Add(Linetype, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer4->Add(StaticBoxSizer14, 1, wxALL|wxALIGN_CENTER, 5);
+	StaticBoxSizer2->Add(BoxSizer4, 2, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer2, 1, wxALL|wxALIGN_CENTER, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);

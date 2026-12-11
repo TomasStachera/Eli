@@ -1887,3 +1887,94 @@ else
  return 0;
 }
 
+/*************************************************************************************
+Class for count number of selected objects
+**************************************************************************************/
+ int Object_ExportUnn::GetLineParam(int line,wxString &name,int &type,wxArrayString &aray_str,wxString &str,int &ival,float &fval,bool &bval,int &type2)
+{
+  if(line<0)return -1; //Bad line number
+  if(line>3) return -2; //Bad line number
+
+if(line==0) //
+{
+    name=wxT("Object name");
+    type=1;
+    str=wxT(" ");
+    type2=0;
+}
+
+  if(line==1)
+  {
+     name=wxT("Source picture 1");
+        type=2;
+        wxArrayString arraystr;
+        wxString pom;
+        for(int i=0;i<20;i++)
+        {
+           pom=_("Picture_");
+          pom<<i;
+          arraystr.Add(pom);
+        }
+        aray_str=arraystr;
+        type2=0;
+  }
+
+    if(line==2)
+  {
+     name=wxT("Source picture 2");
+        type=2;
+        wxArrayString arraystr;
+        wxString pom;
+        for(int i=0;i<20;i++)
+        {
+           pom=_("Picture_");
+          pom<<i;
+          arraystr.Add(pom);
+        }
+        aray_str=arraystr;
+        type2=0;
+  }
+
+     if(line==3)
+  {
+     name=wxT("Source picture 3");
+        type=2;
+        wxArrayString arraystr;
+        wxString pom;
+        for(int i=0;i<20;i++)
+        {
+           pom=_("Picture_");
+          pom<<i;
+          arraystr.Add(pom);
+        }
+        aray_str=arraystr;
+        type2=0;
+  }
+
+  return 0;
+}
+
+  int Object_ExportUnn::RunCommand(wxString param,PDAT *pd,int line,int edit,ObjectPrograms *obp)
+ {
+     wxString object_name=param.BeforeFirst('#');
+     wxString pom=param.AfterFirst('#');
+     int sour_pic_pos1=wxAtoi(pom.BeforeFirst('#').AfterFirst('_'));//position of source picture in picture array
+      pom=pom.AfterFirst('#');
+     int sour_pic_pos2=wxAtoi(pom.BeforeFirst('#').AfterFirst('_'));//position of source picture in picture array
+      pom=pom.AfterFirst('#');
+      int sour_pic_pos3=wxAtoi(pom.BeforeFirst('#').AfterFirst('_'));//position of source picture in picture array
+    if((sour_pic_pos1<0)||(sour_pic_pos1>19)) return -1; //bad source picture position on picture array
+    if((sour_pic_pos2<0)||(sour_pic_pos2>19)) return -1; //bad source picture position on picture array
+    if((sour_pic_pos3<0)||(sour_pic_pos3>19)) return -1; //bad source picture position on picture array
+
+     #ifndef ELI_SHARED_LIB
+  if(edit==1)
+  {
+
+
+  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name);
+  dlg.ShowModal();
+  }
+#endif
+     return 0;
+ }

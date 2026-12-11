@@ -48,17 +48,17 @@ ContourDescript2::ContourDescript2(wxWindow* parent,wxWindowID id,const wxPoint&
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	BoxSizer3 = new wxBoxSizer(wxVERTICAL);
 	InsertLine = new wxButton(this, ID_BUTTON1, _("Insert line"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer3->Add(InsertLine, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(InsertLine, 1, wxALL|wxALIGN_CENTER, 5);
 	DeleteLine = new wxButton(this, ID_BUTTON2, _("Delete line"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
-	BoxSizer3->Add(DeleteLine, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer3->Add(DeleteLine, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer2->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxVERTICAL, this, _("FIlter module"));
-	BoxSizer2->Add(StaticBoxSizer1, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(StaticBoxSizer1, 3, wxALL|wxEXPAND, 5);
 	BoxSizer4 = new wxBoxSizer(wxHORIZONTAL);
 	UpdateModule = new wxButton(this, ID_BUTTON4, _("Update module"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON4"));
-	BoxSizer4->Add(UpdateModule, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(BoxSizer4, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer4->Add(UpdateModule, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer2->Add(BoxSizer4, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND, 5);
 	Grid1 = new wxGrid(this, ID_GRID1, wxDefaultPosition, wxSize(935,262), 0, _T("ID_GRID1"));
 	Grid1->CreateGrid(0,6);
 	Grid1->EnableEditing(true);
@@ -72,7 +72,7 @@ ContourDescript2::ContourDescript2(wxWindow* parent,wxWindowID id,const wxPoint&
 	Grid1->SetColLabelValue(5, _("Compare number"));
 	Grid1->SetDefaultCellFont( Grid1->GetFont() );
 	Grid1->SetDefaultCellTextColour( Grid1->GetForegroundColour() );
-	BoxSizer1->Add(Grid1, 3, wxALL|wxEXPAND|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer1->Add(Grid1, 3, wxALL|wxEXPAND, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);
@@ -82,7 +82,7 @@ ContourDescript2::ContourDescript2(wxWindow* parent,wxWindowID id,const wxPoint&
 	Connect(ID_BUTTON4,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&ContourDescript2::OnUpdateModuleClick);
 	Connect(ID_GRID1,wxEVT_GRID_CELL_CHANGE,(wxObjectEventFunction)&ContourDescript2::OnGrid1CellChange);
 	//*)
-	Grid1->SetLabelSize(0,40);
+	Grid1->SetRowLabelSize(40);
 	Grid1->SetColSize(0,110);
 	Grid1->SetColSize(1,100);
 	Grid1->SetColSize(2,280);
@@ -145,7 +145,7 @@ void ContourDescript2::InserGridLine(void)
 {
      wxArrayString val;
     //Fill result column
-    int pos=Grid1->GetCursorRow();
+    int pos=Grid1->GetGridCursorRow();
     Grid1->InsertRows(pos+1,1);
     for(int i=0;i<5;i++)
     {
@@ -222,8 +222,8 @@ column with variable number if option Variable_0 .. Variable_99 was selected
 *****************************************************************************/
 void ContourDescript2::OnGrid1CellChange(wxGridEvent& event)
 {
-    int y=Grid1->GetCursorRow();
-    int x=Grid1->GetCursorColumn();
+    int y=Grid1->GetGridCursorRow();
+    int x=Grid1->GetGridCursorCol();
 
 
 if(x==4)

@@ -3,6 +3,7 @@
 
 #include "commands_main.h"
 #include "editPicture.h"
+#include "uns_pictures.h"
 
     struct OBJECTX2{
          int x;
@@ -144,6 +145,20 @@ class Object_ParamMath:public command{
         int GetParameter(wxString prameter,vector<double> &ret_param,wxString object_name,PDAT *pd);
 };
 
-
+/************************************************************************************
+Class exported object parameters for UNN
+************************************************************************************/
+class Object_ExportUnn:public command{
+    public:
+  Object_ExportUnn(){};
+   ~Object_ExportUnn(){};
+   virtual int GetCmdNumberLines(void){return 4;}
+   virtual int GetLineParam(int line,wxString &name,int &type,wxArrayString &aray_str,wxString &str,int &ival,float &fval,bool &bval,int &type2);
+    virtual wxString ReturnClassname(void){return wxT("Object_ExportUnn");}
+    virtual int RunCommand(wxString param,PDAT *pd,int line,int edit,ObjectPrograms *obp);
+    virtual int Inicialize(void){return 0;}
+    private:
+       // int GetParameter(wxString prameter,vector<double> &ret_param,wxString object_name,PDAT *pd);
+};
 
 #endif // COMMANDS3_H_INCLUDED

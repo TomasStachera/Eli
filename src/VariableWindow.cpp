@@ -38,23 +38,23 @@ VariableWindow::VariableWindow(wxWindow* parent,wxArrayString objx,wxWindowID id
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("System variable"));
 	SystVar = new wxChoice(this, ID_CHOICE1, wxDefaultPosition, wxSize(286,36), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE1"));
-	StaticBoxSizer1->Add(SystVar, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(SystVar, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer2->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Strings"));
 	SystStrings = new wxChoice(this, ID_CHOICE2, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE2"));
-	StaticBoxSizer2->Add(SystStrings, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer2->Add(StaticBoxSizer2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(SystStrings, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer2->Add(StaticBoxSizer2, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer3 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Objects"));
 	Objects = new wxChoice(this, ID_CHOICE3, wxDefaultPosition, wxSize(273,36), 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE3"));
-	StaticBoxSizer3->Add(Objects, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer3->Add(StaticBoxSizer3, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer3->Add(Objects, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer3->Add(StaticBoxSizer3, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer4 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Object parameteres"));
 	ObjectParam = new wxChoice(this, ID_CHOICE4, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_CHOICE4"));
 	ObjectParam->Disable();
-	StaticBoxSizer4->Add(ObjectParam, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer3->Add(StaticBoxSizer4, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer4->Add(ObjectParam, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer3->Add(StaticBoxSizer4, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer1->Add(BoxSizer3, 1, wxALL|wxEXPAND, 5);
 	BoxSizer4 = new wxBoxSizer(wxHORIZONTAL);
 	wxString __wxRadioBoxChoices_1[2] =
@@ -63,10 +63,10 @@ VariableWindow::VariableWindow(wxWindow* parent,wxArrayString objx,wxWindowID id
 		_("Object parameters")
 	};
 	RadioBox1 = new wxRadioBox(this, ID_RADIOBOX1, _("Object DIsplay"), wxDefaultPosition, wxDefaultSize, 2, __wxRadioBoxChoices_1, 1, 0, wxDefaultValidator, _T("ID_RADIOBOX1"));
-	BoxSizer4->Add(RadioBox1, 2, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer4->Add(RadioBox1, 2, wxALL|wxALIGN_CENTER, 5);
 	Button1 = new wxButton(this, ID_BUTTON1, _("OK"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer4->Add(Button1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(BoxSizer4, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer4->Add(Button1, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(BoxSizer4, 1, wxALL|wxALIGN_CENTER, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);

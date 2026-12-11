@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="eli" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Release">
+				<Option output="bin/Release/eli" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+		</Compiler>
+		<Unit filename="../../Makefile" />
+		<Unit filename="../../include/CameraCalibration.h" />
+		<Unit filename="../../include/CameraProperties.h" />
+		<Unit filename="../../include/ContourDescript.h" />
+		<Unit filename="../../include/ContourDescript2.h" />
+		<Unit filename="../../include/ContourDescript3.h" />
+		<Unit filename="../../include/ContourDescript4.h" />
+		<Unit filename="../../include/EliLib.h" />
+		<Unit filename="../../include/ExportParam.h" />
+		<Unit filename="../../include/LOGMES.h" />
+		<Unit filename="../../include/LoopDialog.h" />
+		<Unit filename="../../include/MaskPictureEdit.h" />
+		<Unit filename="../../include/VariableWindow.h" />
+		<Unit filename="../../include/commands1.h" />
+		<Unit filename="../../include/commands2.h" />
+		<Unit filename="../../include/commands3.h" />
+		<Unit filename="../../include/commands_main.h" />
+		<Unit filename="../../include/editPicture.h" />
+		<Unit filename="../../include/eliApp.h" />
+		<Unit filename="../../include/eliMain.h" />
+		<Unit filename="../../include/libmain.h" />
+		<Unit filename="../../include/uns_pictures.h" />
+		<Unit filename="../../src/CameraCalibration.cpp" />
+		<Unit filename="../../src/CameraProperties.cpp" />
+		<Unit filename="../../src/ContourDescript.cpp" />
+		<Unit filename="../../src/ContourDescript2.cpp" />
+		<Unit filename="../../src/ContourDescript3.cpp" />
+		<Unit filename="../../src/ContourDescript4.cpp" />
+		<Unit filename="../../src/ExportParam.cpp" />
+		<Unit filename="../../src/LOGMES.cpp" />
+		<Unit filename="../../src/LoopDialog.cpp" />
+		<Unit filename="../../src/MaskPictureEdit.cpp" />
+		<Unit filename="../../src/VariableWindow.cpp" />
+		<Unit filename="../../src/commands1.cpp" />
+		<Unit filename="../../src/commands2.cpp" />
+		<Unit filename="../../src/commands3.cpp" />
+		<Unit filename="../../src/commands_main.cpp" />
+		<Unit filename="../../src/editPicture.cpp" />
+		<Unit filename="../../src/eliApp.cpp" />
+		<Unit filename="../../src/eliMain.cpp" />
+		<Unit filename="../../src/libmain.cpp" />
+		<Unit filename="../../src/resource.rc">
+			<Option compilerVar="WINDRES" />
+		</Unit>
+		<Unit filename="../../src/uns_pictures.cpp" />
+		<Unit filename="uns_pictures.cpp" />
+		<Unit filename="uns_pictures.h" />
+		<Unit filename="wxsmith/uns_pictures.wxs" />
+		<Extensions>
+			<wxsmith version="1">
+				<resources>
+					<wxDialog wxs="wxsmith/uns_pictures.wxs" src="uns_pictures.cpp" hdr="uns_pictures.h" fwddecl="0" i18n="1" name="uns_pictures" language="CPP" />
+				</resources>
+			</wxsmith>
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>

@@ -55,25 +55,25 @@ MaskPictureEdit::MaskPictureEdit(wxWindow* parent,Mat img,int type_mask,int type
 	Choice1->SetSelection( Choice1->Append(_("rectangle")) );
 	Choice1->Append(_("circle"));
 	Choice1->Append(_("polynom"));
-	StaticBoxSizer1->Add(Choice1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(Choice1, 1, wxALL|wxALIGN_CENTER, 5);
 	Slider1 = new wxSlider(this, ID_SLIDER1, 0, 0, 255, wxDefaultPosition, wxSize(110,35), 0, wxDefaultValidator, _T("ID_SLIDER1"));
-	StaticBoxSizer1->Add(Slider1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer3->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(Slider1, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer3->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer4 = new wxBoxSizer(wxVERTICAL);
 	NewObj = new wxButton(this, ID_BUTTON1, _("New"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer4->Add(NewObj, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer4->Add(NewObj, 1, wxALL|wxALIGN_CENTER, 5);
 	DeleteSel = new wxButton(this, ID_BUTTON2, _("Delete"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON2"));
-	BoxSizer4->Add(DeleteSel, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer4->Add(DeleteSel, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer3->Add(BoxSizer4, 1, wxALL|wxEXPAND, 5);
 	BoxSizer5 = new wxBoxSizer(wxVERTICAL);
 	BoxSizer6 = new wxBoxSizer(wxHORIZONTAL);
 	Coordinates = new wxStaticText(this, ID_STATICTEXT1, _("X:0 Y:0"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT1"));
-	BoxSizer6->Add(Coordinates, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer5->Add(BoxSizer6, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer6->Add(Coordinates, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer5->Add(BoxSizer6, 1, wxALL|wxALIGN_CENTER, 5);
 	SaveExit = new wxButton(this, ID_BUTTON3, _("Save/Exit"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON3"));
-	BoxSizer5->Add(SaveExit, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer5->Add(SaveExit, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer3->Add(BoxSizer5, 1, wxALL|wxEXPAND, 5);
-	BoxSizer2->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(BoxSizer3, 1, wxALL|wxALIGN_CENTER, 5);
 	BoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND, 0);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
@@ -100,7 +100,7 @@ MaskPictureEdit::MaskPictureEdit(wxWindow* parent,Mat img,int type_mask,int type
     cont_data.clear();
     for(unsigned i=0;i<3;i++)rgb_code[i]=0;
     const int mtype = img.type();
-    int typx;
+    int typx=1;
     if(mtype==CV_8UC1)typx=1;//Gray
     else if(mtype==CV_8UC2)typx=2; //Grayscale +alfa
     else if(mtype==CV_8UC4)typx=4;//Color+ Alfa
@@ -778,14 +778,14 @@ Ofset::Ofset(wxWindow* parent,wxWindowID id,const wxPoint& pos,const wxSize& siz
 	BoxSizer1 = new wxBoxSizer(wxHORIZONTAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("X-ofset"));
 	TextCtrl1 = new wxTextCtrl(this, ID_TEXTCTRL1, _("0"), wxDefaultPosition, wxSize(61,36), 0, wxDefaultValidator, _T("ID_TEXTCTRL1"));
-	StaticBoxSizer1->Add(TextCtrl1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer1->Add(TextCtrl1, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxALIGN_CENTER, 5);
 	StaticBoxSizer2 = new wxStaticBoxSizer(wxHORIZONTAL, this, _("Y-ofset"));
 	TextCtrl2 = new wxTextCtrl(this, ID_TEXTCTRL2, _("0"), wxDefaultPosition, wxSize(54,36), 0, wxDefaultValidator, _T("ID_TEXTCTRL2"));
-	StaticBoxSizer2->Add(TextCtrl2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
-	BoxSizer1->Add(StaticBoxSizer2, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	StaticBoxSizer2->Add(TextCtrl2, 1, wxALL|wxALIGN_CENTER, 5);
+	BoxSizer1->Add(StaticBoxSizer2, 1, wxALL|wxALIGN_CENTER, 5);
 	Button1 = new wxButton(this, ID_BUTTON1, _("Copy"), wxDefaultPosition, wxSize(62,35), 0, wxDefaultValidator, _T("ID_BUTTON1"));
-	BoxSizer1->Add(Button1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer1->Add(Button1, 1, wxALL|wxALIGN_CENTER, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->Fit(this);
 	BoxSizer1->SetSizeHints(this);

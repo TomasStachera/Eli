@@ -65,6 +65,7 @@ int i=0;
   cmd[i++]=new Object_CharToString;
    cmd[i++]=new Object_Labels;
    cmd[i++]=new Object_ParamMath;
+   cmd[i++]=new Object_ExportUnn;
  }
 
 catch(bad_alloc &ba)
