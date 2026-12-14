@@ -1893,7 +1893,7 @@ Class for count number of selected objects
  int Object_ExportUnn::GetLineParam(int line,wxString &name,int &type,wxArrayString &aray_str,wxString &str,int &ival,float &fval,bool &bval,int &type2)
 {
   if(line<0)return -1; //Bad line number
-  if(line>3) return -2; //Bad line number
+  if(line>6) return -2; //Bad line number
 
 if(line==0) //
 {
@@ -1950,6 +1950,24 @@ if(line==0) //
         aray_str=arraystr;
         type2=0;
   }
+  if(line==4)
+  {
+    name=wxT("ROI width");
+      type=4;
+      ival=0;
+  }
+   if(line==5)
+  {
+    name=wxT("ROI height");
+      type=4;
+      ival=0;
+  }
+    if(line==6)
+  {
+    name=wxT("Offset");
+      type=4;
+      ival=0;
+  }
 
   return 0;
 }
@@ -1966,13 +1984,18 @@ if(line==0) //
     if((sour_pic_pos1<0)||(sour_pic_pos1>19)) return -1; //bad source picture position on picture array
     if((sour_pic_pos2<0)||(sour_pic_pos2>19)) return -1; //bad source picture position on picture array
     if((sour_pic_pos3<0)||(sour_pic_pos3>19)) return -1; //bad source picture position on picture array
+    pom=pom.AfterFirst('#');
+    int roi_width=wxAtoi(pom.BeforeFirst('#'));
+    pom=pom.AfterFirst('#');
+    int roi_height=wxAtoi(pom.BeforeFirst('#'));
+    int offset=wxAtoi(pom.AfterFirst('#'));
 
      #ifndef ELI_SHARED_LIB
   if(edit==1)
   {
 
 
-  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name,0,0);
+  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name,roi_width,roi_height,offset);
   dlg.ShowModal();
   }
 #endif

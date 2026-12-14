@@ -152,7 +152,7 @@ class Object_ExportUnn:public command{
     public:
   Object_ExportUnn(){};
    ~Object_ExportUnn(){};
-   virtual int GetCmdNumberLines(void){return 4;}
+   virtual int GetCmdNumberLines(void){return 7;}
    virtual int GetLineParam(int line,wxString &name,int &type,wxArrayString &aray_str,wxString &str,int &ival,float &fval,bool &bval,int &type2);
     virtual wxString ReturnClassname(void){return wxT("Object_ExportUnn");}
     virtual int RunCommand(wxString param,PDAT *pd,int line,int edit,ObjectPrograms *obp);

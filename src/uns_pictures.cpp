@@ -25,7 +25,7 @@ BEGIN_EVENT_TABLE(uns_pictures,wxDialog)
     //*)
 END_EVENT_TABLE()
 
-uns_pictures::uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,wxString object_name,int dim_width,int dim_height,wxWindowID id,const wxPoint& pos,const wxSize& size)
+uns_pictures::uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,wxString object_name,int dim_width,int dim_height,int offsetx,wxWindowID id,const wxPoint& pos,const wxSize& size)
 {
     mode =0;
     //(*Initialize(uns_pictures)
@@ -101,8 +101,6 @@ uns_pictures::uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,
    PX pp;
    was_detail=false;
 
-   glog_dim_width=dim_width;
-   glog_dim_height=dim_height;
 
     if((src1<0)||(src1>19))src1=0;
      if((src2<0)||(src2>19))src2=0;
@@ -111,7 +109,7 @@ uns_pictures::uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,
      PictureType->Append(wxString::Format(wxT("Picture %d"),src2));
      PictureType->Append(wxString::Format(wxT("Picture %d"),src3));
      PictureType->SetSelection(0);
-     int offset=3;
+     int offset=offsetx;
 
 
 
@@ -124,13 +122,15 @@ uns_pictures::uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,
        else pp.start_rect.x=pd->obj[i].bounding_rect_x;
         if(pd->obj[i].bounding_rect_y>offset)pp.start_rect.y=pd->obj[i].bounding_rect_y-offset;
         else pp.start_rect.y=pd->obj[i].bounding_rect_y;
-        if((glog_dim_height==0)||(glog_dim_width==0))
+        if((dim_height==0)&&(dim_width==0))
         {
           pp.end_rect.x=pd->obj[i].bounding_rect_x+pd->obj[i].bounding_rect_width+offset;
         pp.end_rect.y=pd->obj[i].bounding_rect_y+pd->obj[i].bounding_rect_height+offset;
         }
         else
         {
+           pp.end_rect.x=pd->obj[i].bounding_rect_x+dim_width+offset;
+           pp.end_rect.y=pd->obj[i].bounding_rect_y+dim_height+offset;
 
         }
 
@@ -163,6 +163,10 @@ void uns_pictures::OnDetail_butClick(wxCommandEvent& event)
   int selx=wxAtoi(PictureType->GetStringSelection().AfterLast(' '));
     cv::Mat copied=pd_local->imgx[selx].clone();
     unsigned selx2=wxAtoi(DetectedObject->GetStringSelection().AfterLast(' '));
+     cv::Mat copied2;
+    if(copied.channels()==1)cv::cvtColor(copied,copied2,cv::COLOR_GRAY2BGR);
+    else copied2=copied;
+
 
      for(unsigned i=0;i<px_points.size();i++)
      {
@@ -173,8 +177,8 @@ void uns_pictures::OnDetail_butClick(wxCommandEvent& event)
              {
                   Scalar line_color(0,0,255);
                 int thickness=2;
-                 cv::rectangle(copied,px_points[i].start_rect,px_points[i].end_rect,line_color,thickness);
-               GenerateDisplPicture(copied);
+                 cv::rectangle(copied2,px_points[i].start_rect,px_points[i].end_rect,line_color,thickness);
+               GenerateDisplPicture(copied2);
                was_detail=false;
              }
              else
@@ -199,17 +203,20 @@ void uns_pictures::OnShowObjectContourClick(wxCommandEvent& event)
     Scalar line_color(255,0,0);
     int selx=wxAtoi(PictureType->GetStringSelection().AfterLast(' '));
     cv::Mat copied=pd_local->imgx[selx].clone();
+    cv::Mat copied2;
+    if(copied.channels()==1)cv::cvtColor(copied,copied2,cv::COLOR_GRAY2BGR);
+    else copied2=copied;
     int thickness=2;
     if(ShowObjectContour->GetValue())
     {
        for(unsigned i=0;i<px_points.size();i++)
         {
-        cv::rectangle(copied,px_points[i].start_rect,px_points[i].end_rect,line_color,thickness);
+        cv::rectangle(copied2,px_points[i].start_rect,px_points[i].end_rect,line_color,thickness);
         }
     }
 
 
-GenerateDisplPicture(copied);
+GenerateDisplPicture(copied2);
 Update();
 Refresh();
 }
@@ -229,6 +236,9 @@ void uns_pictures::OnDetectedObjectSelect(wxCommandEvent& event)
   int selx=wxAtoi(PictureType->GetStringSelection().AfterLast(' '));
     cv::Mat copied=pd_local->imgx[selx].clone();
     unsigned selx2=wxAtoi(DetectedObject->GetStringSelection().AfterLast(' '));
+      cv::Mat copied2;
+    if(copied.channels()==1)cv::cvtColor(copied,copied2,cv::COLOR_GRAY2BGR);
+    else copied2=copied;
      Scalar line_color(0,0,255);
          int thickness=2;
 
@@ -236,8 +246,8 @@ void uns_pictures::OnDetectedObjectSelect(wxCommandEvent& event)
      {
          if(selx2==px_points[i].pos)
          {
-           cv::rectangle(copied,px_points[i].start_rect,px_points[i].end_rect,line_color,thickness);
-            GenerateDisplPicture(copied);
+           cv::rectangle(copied2,px_points[i].start_rect,px_points[i].end_rect,line_color,thickness);
+            GenerateDisplPicture(copied2);
             Update();
             Refresh();
             return;
