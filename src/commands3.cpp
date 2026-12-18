@@ -1893,7 +1893,7 @@ Class for count number of selected objects
  int Object_ExportUnn::GetLineParam(int line,wxString &name,int &type,wxArrayString &aray_str,wxString &str,int &ival,float &fval,bool &bval,int &type2)
 {
   if(line<0)return -1; //Bad line number
-  if(line>6) return -2; //Bad line number
+  if(line>7) return -2; //Bad line number
 
 if(line==0) //
 {
@@ -1968,6 +1968,17 @@ if(line==0) //
       type=4;
       ival=0;
   }
+  if(line==7)
+  {
+      name=wxT("Object file");
+            type=1; //file path string type
+     #if defined(__WXMSW__)
+        str=wxT("C:\\");
+      #elif defined(__UNIX__)
+        str=wxT("/home");
+       #endif
+        type2=1;//open file dialog will display
+  }
 
   return 0;
 }
@@ -1988,14 +1999,16 @@ if(line==0) //
     int roi_width=wxAtoi(pom.BeforeFirst('#'));
     pom=pom.AfterFirst('#');
     int roi_height=wxAtoi(pom.BeforeFirst('#'));
-    int offset=wxAtoi(pom.AfterFirst('#'));
+    pom=pom.AfterFirst('#');
+    int offset=wxAtoi(pom.BeforeFirst('#'));
+    wxString filex=pom.AfterFirst('#');
 
      #ifndef ELI_SHARED_LIB
   if(edit==1)
   {
 
 
-  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name,roi_width,roi_height,offset);
+  uns_pictures dlg(0,pd,sour_pic_pos1,sour_pic_pos2,sour_pic_pos3,object_name,filex,roi_width,roi_height,offset);
   dlg.ShowModal();
   }
 #endif

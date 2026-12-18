@@ -22,7 +22,7 @@ class uns_pictures: public wxDialog
 {
     public:
 
-        uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,wxString object_name,int dim_width=0,int dim_height=0,int offsetx=0,wxWindowID id=wxID_ANY,const wxPoint& pos=wxDefaultPosition,const wxSize& size=wxDefaultSize);
+        uns_pictures(wxWindow* parent,PDAT *pd,int src1,int src2,int src3,wxString object_name,wxString object_file,int dim_width=0,int dim_height=0,int offsetx=0,wxWindowID id=wxID_ANY,const wxPoint& pos=wxDefaultPosition,const wxSize& size=wxDefaultSize);
         virtual ~uns_pictures();
 
         //(*Declarations(uns_pictures)
@@ -63,6 +63,9 @@ class uns_pictures: public wxDialog
         void DrawBitmatPic(int clear);
         void OnPanel1Paint(wxPaintEvent& event);
         int GenerateDisplPicture(Mat img);
+        int FindHighestFileIndex(const wxString& dirPath, const wxString& prefix = "test_");
+        bool EnsureSubdirectoryExists(const wxString& parentDir, const wxString& subDirName);
+        bool ExportTextData(int index,wxString pathx);
 
         struct PX{
             unsigned pos; // position on object structure
@@ -82,6 +85,7 @@ class uns_pictures: public wxDialog
 		PDAT *pd_local;
 		float x_ratio,y_ratio; //ration between width(height) of image and panel dimension
 		std::vector<PX> px_points;
+		wxString export_dir;
 
         DECLARE_EVENT_TABLE()
 };
